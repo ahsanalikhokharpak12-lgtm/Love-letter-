@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ahsan ❤️ Saba</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(45deg, #ff4b7d, #ff758c);
+}
+
+/* Hearts Animation */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 5s linear infinite;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: red;
+  position: absolute;
+  border-radius: 50%;
+}
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4b7d;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#letter {
+  display: none;
+  font-size: 18px;
+  margin-top: 20px;
+  animation: fadeIn 2s ease-in-out;
+  max-width: 90%;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Ahsan ❤️ Saba</h1>
+  <button onclick="showLetter()">Click Here 💌</button>
+
+  <div id="letter">
+    <p>
+      <b>Don ji:</b><br><br>
+      💌 Kya haal hai yrr, main aapko pasand karne lag gaya hoon…<br><br>
+      Pehle main jaisa bhi tha us ke liye sorry 🥺<br><br>
+      Ab main bohat change ho chuka hoon, aur aapko bohat pasand karta hoon…<br><br>
+      Aap ke aane se main badal gaya hoon…<br>
+      Aaj tak kisi ke kehne se nahi badla, lekin aap ke kehne par badal gaya…<br><br>
+      Mujhe pata hai ke aap ke dil mein bhi mere liye jagah hai…<br>
+      Kyun ke aap ka care karna 💝, baatein karna, apni pasand ki cheezen share karna…<br>
+      Yeh sab sabit karta hai ke meri jagah hai aap ke dil mein…<br><br>
+      Yrr main sach mein aapko bohat pasand karta hoon 💞<br><br>
+      Mujhe poora yaqeen hai ke aap ka jawab “haan” mein hoga…<br>
+      Aur yeh jawab mujhe bohat sukoon dega… ❣️❤️
+    </p>
+  </div>
+</div>
+
+<script>
+function showLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+</body>
+</html>
